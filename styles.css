@@ -62,14 +62,23 @@ body {
   margin: 0;
   padding: 0;
   min-height: 100%;
+  min-height: -webkit-fill-available;
   min-height: 100dvh;
   background-color: var(--bg-deep);
   color: var(--cream);
   font-family: 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
   direction: rtl;
   overflow-x: hidden;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+button {
+  touch-action: manipulation;
+  -webkit-appearance: none;
+  appearance: none;
 }
 
 body {
@@ -719,6 +728,8 @@ button:focus-visible {
   display: flex;
   transform-origin: right center;
   transition: transform 0.9s var(--ease-luxury), opacity 0.5s ease 0.32s;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
   box-shadow: inset -6px 0 18px rgba(0, 0, 0, 0.42);
 }
 
@@ -1015,6 +1026,7 @@ button:focus-visible {
 }
 
 .progress-dot {
+  position: relative;
   width: 8px;
   height: 8px;
   padding: 0;
@@ -1023,6 +1035,12 @@ button:focus-visible {
   background: rgba(249, 239, 227, 0.28);
   cursor: pointer;
   transition: all 0.3s var(--ease-luxury);
+}
+
+.progress-dot::before {
+  content: '';
+  position: absolute;
+  inset: -12px -6px;
 }
 
 .progress-dot:hover {

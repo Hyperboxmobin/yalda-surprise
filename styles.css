@@ -125,46 +125,6 @@ body {
 .corner-br { bottom: max(14px, env(safe-area-inset-bottom)); right: max(14px, env(safe-area-inset-right)); border-bottom-width: 1px; border-right-width: 1px; border-bottom-right-radius: 12px; }
 .corner-bl { bottom: max(14px, env(safe-area-inset-bottom)); left: max(14px, env(safe-area-inset-left)); border-bottom-width: 1px; border-left-width: 1px; border-bottom-left-radius: 12px; }
 
-/* ==================== OPTIONAL AUDIO TOGGLE ==================== */
-.audio-toggle {
-  position: fixed;
-  top: max(18px, env(safe-area-inset-top));
-  left: max(18px, env(safe-area-inset-left));
-  z-index: 30;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 8px 13px;
-  border-radius: 999px;
-  background: rgba(28, 5, 12, 0.72);
-  border: 1px solid rgba(230, 185, 108, 0.3);
-  color: var(--gold-soft);
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 500;
-  cursor: pointer;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  transition: transform 0.25s var(--ease-luxury), border-color 0.25s ease, background 0.25s ease;
-}
-
-.audio-toggle:hover {
-  border-color: rgba(245, 221, 168, 0.65);
-  background: rgba(54, 9, 23, 0.85);
-}
-
-.audio-toggle:active {
-  transform: scale(0.96);
-}
-
-.audio-toggle .icon-playing { display: none; }
-.audio-toggle[aria-pressed="true"] .icon-muted { display: none; }
-.audio-toggle[aria-pressed="true"] .icon-playing { display: block; color: var(--gold); }
-.audio-toggle[aria-pressed="true"] {
-  border-color: rgba(230, 185, 108, 0.72);
-  box-shadow: 0 0 18px rgba(230, 185, 108, 0.2);
-}
-
 /* ==================== MAIN STAGE & SCREENS ==================== */
 .stage {
   position: relative;
@@ -1151,14 +1111,6 @@ button:focus-visible {
 
   .fortune-sheet {
     padding: 20px 14px 18px;
-  }
-
-  .audio-label {
-    display: none;
-  }
-
-  .audio-toggle {
-    padding: 9px;
   }
 
   .corner-ornament {

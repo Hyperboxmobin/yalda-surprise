@@ -48,7 +48,6 @@
   const hafezActions = document.getElementById('hafezActions');
   const toFinalBtn = document.getElementById('toFinalBtn');
   const replayBtn = document.getElementById('replayBtn');
-  const audioToggle = document.getElementById('audioToggle');
 
   /* -------------------- CURATED AUTHENTIC HAFEZ FORTUNES -------------------- */
   // All verses verified against Divan-e Hafez (Qazvini-Ghani / Ganjoor edition).
@@ -295,8 +294,6 @@
     pomHint.classList.add('is-hidden');
     triggerSeedBurst();
 
-    if (audioEnabled) playChimeNote(587.33, 0.08, 1.4);
-
     setTimeout(() => {
       goToScreen(3);
     }, prefersReducedMotion ? 250 : 1550);
@@ -331,7 +328,6 @@
     if (currentMessageIndex < PERSONAL_MESSAGES.length - 1) {
       currentMessageIndex += 1;
       renderMessage(currentMessageIndex, true);
-      if (audioEnabled) playChimeNote(440 + currentMessageIndex * 65, 0.055, 1.1);
     } else {
       goToScreen(4);
     }
@@ -370,7 +366,6 @@
     applyFortune(poem);
     hafezBookBtn.classList.add('is-opening');
     bookHint.classList.add('is-hidden');
-    if (audioEnabled) playChimeNote(523.25, 0.07, 1.6);
 
     setTimeout(() => {
       hafezBookBtn.hidden = true;
@@ -599,81 +594,6 @@
     resizeCanvas();
   }, { passive: true });
 
-  /* -------------------- OPTIONAL LOCAL BACKGROUND MUSIC (NO AUTOPLAY) -------------------- */
-  // Uses local original felt-piano + subtle Persian santur track (assets/yalda-music.mp3).
-  // Smooth fade-in/fade-out; persists seamlessly across all screens without restarting.
-  const bgMusic = document.getElementById('bgMusic');
-  const TARGET_VOLUME = 0.62;
-  const FADE_IN_MS = 1400;
-  const FADE_OUT_MS = 850;
-  let audioEnabled = false;
-  let fadeRafId = null;
-
-  function playChimeNote() {
-    // Intentionally silent: keep the warm piano + santur track uncluttered.
-  }
-
-  function cancelFade() {
-    if (fadeRafId !== null) {
-      cancelAnimationFrame(fadeRafId);
-      fadeRafId = null;
-    }
-  }
-
-  function fadeVolumeTo(target, durationMs, onDone) {
-    if (!bgMusic) return;
-    cancelFade();
-    const startVol = bgMusic.volume;
-    const startTime = performance.now();
-
-    const step = (now) => {
-      const progress = Math.min(1, (now - startTime) / durationMs);
-      // Smooth cosine ease
-      const eased = 0.5 - 0.5 * Math.cos(progress * Math.PI);
-      const nextVol = startVol + (target - startVol) * eased;
-      bgMusic.volume = Math.max(0, Math.min(1, nextVol));
-
-      if (progress < 1) {
-        fadeRafId = requestAnimationFrame(step);
-      } else {
-        fadeRafId = null;
-        if (onDone) onDone();
-      }
-    };
-
-    fadeRafId = requestAnimationFrame(step);
-  }
-
-  function toggleAudio() {
-    if (!bgMusic) return;
-
-    if (!audioEnabled) {
-      audioEnabled = true;
-      audioToggle.setAttribute('aria-pressed', 'true');
-      bgMusic.volume = 0;
-
-      const playPromise = bgMusic.play();
-      if (playPromise && typeof playPromise.then === 'function') {
-        playPromise
-          .then(() => {
-            if (audioEnabled) fadeVolumeTo(TARGET_VOLUME, FADE_IN_MS);
-          })
-          .catch(() => {
-            audioEnabled = false;
-            audioToggle.setAttribute('aria-pressed', 'false');
-          });
-      } else {
-        fadeVolumeTo(TARGET_VOLUME, FADE_IN_MS);
-      }
-    } else {
-      audioEnabled = false;
-      audioToggle.setAttribute('aria-pressed', 'false');
-      fadeVolumeTo(0, FADE_OUT_MS, () => {
-        if (!audioEnabled) bgMusic.pause();
-      });
-    }
-  }
-
   /* -------------------- WIRE EVENTS -------------------- */
   startBtn.addEventListener('click', () => goToScreen(2));
   pomegranateBtn.addEventListener('click', handleOpenPomegranate);
@@ -682,7 +602,6 @@
   anotherFortuneBtn.addEventListener('click', handleAnotherFortune);
   toFinalBtn.addEventListener('click', () => goToScreen(5));
   replayBtn.addEventListener('click', handleReplay);
-  audioToggle.addEventListener('click', toggleAudio);
 
   progressDots.forEach((dot) => {
     dot.addEventListener('click', () => {

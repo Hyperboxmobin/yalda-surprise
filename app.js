@@ -599,76 +599,78 @@
     resizeCanvas();
   }, { passive: true });
 
-  /* -------------------- OPTIONAL OFFLINE WEB AUDIO (NO AUTOPLAY) -------------------- */
-  let audioCtx = null;
+  /* -------------------- OPTIONAL LOCAL BACKGROUND MUSIC (NO AUTOPLAY) -------------------- */
+  // Uses local original felt-piano + subtle Persian santur track (assets/yalda-music.mp3).
+  // Smooth fade-in/fade-out; persists seamlessly across all screens without restarting.
+  const bgMusic = document.getElementById('bgMusic');
+  const TARGET_VOLUME = 0.62;
+  const FADE_IN_MS = 1400;
+  const FADE_OUT_MS = 850;
   let audioEnabled = false;
-  let melodyTimer = null;
-  // Gentle D-Hijaz-inspired warm plucked notes
-  const SCALE = [293.66, 311.13, 369.99, 392.00, 440.00, 466.16, 554.37, 587.33];
-  const PATTERN = [0, 2, 4, 3, 2, 4, 5, 4, 2, 1, 0, 4, 7, 4, 2, 0];
-  let stepIdx = 0;
+  let fadeRafId = null;
 
-  function ensureAudioContext() {
-    if (!audioCtx) {
-      const Ctx = window.AudioContext || window.webkitAudioContext;
-      if (Ctx) audioCtx = new Ctx();
-    }
-    if (audioCtx && audioCtx.state === 'suspended') {
-      audioCtx.resume();
+  function playChimeNote() {
+    // Intentionally silent: keep the warm piano + santur track uncluttered.
+  }
+
+  function cancelFade() {
+    if (fadeRafId !== null) {
+      cancelAnimationFrame(fadeRafId);
+      fadeRafId = null;
     }
   }
 
-  function playChimeNote(freq, gainLevel = 0.045, duration = 2.0) {
-    if (!audioCtx) return;
-    const now = audioCtx.currentTime;
-    const osc = audioCtx.createOscillator();
-    const oscHarm = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    const filter = audioCtx.createBiquadFilter();
+  function fadeVolumeTo(target, durationMs, onDone) {
+    if (!bgMusic) return;
+    cancelFade();
+    const startVol = bgMusic.volume;
+    const startTime = performance.now();
 
-    osc.type = 'triangle';
-    osc.frequency.setValueAtTime(freq, now);
-    oscHarm.type = 'sine';
-    oscHarm.frequency.setValueAtTime(freq * 2, now);
+    const step = (now) => {
+      const progress = Math.min(1, (now - startTime) / durationMs);
+      // Smooth cosine ease
+      const eased = 0.5 - 0.5 * Math.cos(progress * Math.PI);
+      const nextVol = startVol + (target - startVol) * eased;
+      bgMusic.volume = Math.max(0, Math.min(1, nextVol));
 
-    filter.type = 'lowpass';
-    filter.frequency.setValueAtTime(1400, now);
-    filter.frequency.exponentialRampToValueAtTime(380, now + duration);
+      if (progress < 1) {
+        fadeRafId = requestAnimationFrame(step);
+      } else {
+        fadeRafId = null;
+        if (onDone) onDone();
+      }
+    };
 
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.linearRampToValueAtTime(gainLevel, now + 0.025);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-
-    osc.connect(filter);
-    oscHarm.connect(filter);
-    filter.connect(gain);
-    gain.connect(audioCtx.destination);
-
-    osc.start(now);
-    oscHarm.start(now);
-    osc.stop(now + duration + 0.05);
-    oscHarm.stop(now + duration + 0.05);
+    fadeRafId = requestAnimationFrame(step);
   }
 
   function toggleAudio() {
-    ensureAudioContext();
-    if (!audioCtx) return;
+    if (!bgMusic) return;
 
-    audioEnabled = !audioEnabled;
-    audioToggle.setAttribute('aria-pressed', String(audioEnabled));
+    if (!audioEnabled) {
+      audioEnabled = true;
+      audioToggle.setAttribute('aria-pressed', 'true');
+      bgMusic.volume = 0;
 
-    if (audioEnabled) {
-      playChimeNote(SCALE[PATTERN[stepIdx % PATTERN.length]], 0.042, 2.2);
-      stepIdx += 1;
-      melodyTimer = window.setInterval(() => {
-        if (!audioEnabled || document.hidden) return;
-        const note = SCALE[PATTERN[stepIdx % PATTERN.length]];
-        playChimeNote(note, 0.036, 2.4);
-        stepIdx += 1;
-      }, 1650);
-    } else if (melodyTimer) {
-      clearInterval(melodyTimer);
-      melodyTimer = null;
+      const playPromise = bgMusic.play();
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise
+          .then(() => {
+            if (audioEnabled) fadeVolumeTo(TARGET_VOLUME, FADE_IN_MS);
+          })
+          .catch(() => {
+            audioEnabled = false;
+            audioToggle.setAttribute('aria-pressed', 'false');
+          });
+      } else {
+        fadeVolumeTo(TARGET_VOLUME, FADE_IN_MS);
+      }
+    } else {
+      audioEnabled = false;
+      audioToggle.setAttribute('aria-pressed', 'false');
+      fadeVolumeTo(0, FADE_OUT_MS, () => {
+        if (!audioEnabled) bgMusic.pause();
+      });
     }
   }
 

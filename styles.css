@@ -1136,6 +1136,37 @@ button:focus-visible {
   }
 }
 
+/* ==================== SHORT VIEWPORT SAFETY (e.g. 320x568) ==================== */
+@media (max-height: 620px) {
+  .stage {
+    padding-top: max(28px, env(safe-area-inset-top) + 18px);
+    padding-bottom: max(76px, env(safe-area-inset-bottom) + 64px);
+  }
+
+  .welcome-card {
+    padding: 24px 18px 22px;
+  }
+
+  .emblem-wrap {
+    width: 88px;
+    height: 88px;
+    margin-bottom: 8px;
+  }
+
+  .shamsa-emblem {
+    width: 84px;
+    height: 84px;
+  }
+
+  .welcome-subtitle {
+    margin-bottom: 20px;
+  }
+
+  .gold-divider {
+    margin: 12px auto 14px;
+  }
+}
+
 /* ==================== REDUCED MOTION ==================== */
 @media (prefers-reduced-motion: reduce) {
   *,

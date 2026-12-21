@@ -259,6 +259,16 @@
         <p class="section-kicker">رسم شیرین یلدا</p>
         <h2 class="section-heading">وقت فال حافظه</h2>
 
+        <!-- Curated gentle categories -->
+        <div class="fortune-categories" id="fortuneCategories" role="group" aria-label="انتخاب حال‌وهوای فال">
+          <button type="button" class="category-chip is-selected" data-category="bright-days" aria-pressed="true">روزهای روشن</button>
+          <button type="button" class="category-chip" data-category="peace-of-heart" aria-pressed="false">آرامش دل</button>
+          <button type="button" class="category-chip" data-category="spring-again" aria-pressed="false">بهار دوباره</button>
+          <button type="button" class="category-chip" data-category="hope-patience" aria-pressed="false">امید و صبر</button>
+          <button type="button" class="category-chip" data-category="good-people" aria-pressed="false">آدم‌های خوب</button>
+          <button type="button" class="category-chip" data-category="beautiful-tomorrow" aria-pressed="false">فردای قشنگ</button>
+        </div>
+
         <div class="book-stage" id="bookStage">
           <!-- Closed Book Button -->
           <button
@@ -300,56 +310,37 @@
           <!-- Open Book Parchment Reveal -->
           <article class="fortune-sheet" id="fortuneSheet" aria-live="polite" hidden>
             <div class="fortune-header">
-              <span class="fortune-badge">فال یلدای تو</span>
-              <h3 class="fortune-ref">خواجه حافظ شیرازی — دیوان حافظ، غزل ۱۱۵</h3>
+              <span class="fortune-badge" id="fortuneBadge">روزهای روشن</span>
+              <h3 class="fortune-ref" id="fortuneRef">خواجه حافظ شیرازی — دیوان حافظ</h3>
             </div>
 
-            <div class="poem-body">
-              <div class="bayt is-featured">
-                <p>درختِ دوستی بنشان که کامِ دل به بار آرد</p>
-                <p>نهالِ دشمنی بَرکَن که رنج بی‌شمار آرد</p>
-              </div>
-              <div class="bayt">
-                <p>چو مهمانِ خراباتی به عزت باش با رندان</p>
-                <p>که دردِ سر کشی جانا! گرت مستی خمار آرد</p>
-              </div>
-              <div class="bayt is-featured">
-                <p>شبِ صحبت غنیمت دان که بعد از روزگارِ ما</p>
-                <p>بسی گردش کُنَد گردون، بسی لیل و نهار آرد</p>
-              </div>
-              <div class="bayt">
-                <p>عَماری‌دارِ لیلی را که مَهدِ ماه در حکم است</p>
-                <p>خدا را در دل اندازش که بر مجنون گذار آرد</p>
-              </div>
-              <div class="bayt">
-                <p>بهارِ عمر خواه ای دل! و گر نه این چمن هر سال</p>
-                <p>چو نسرین صد گل آرد بار و چون بلبل هِزار آرد</p>
-              </div>
-              <div class="bayt">
-                <p>خدا را چون دلِ ریشم قراری بست با زلفت</p>
-                <p>بفرما لعلِ نوشین را که زودش با قرار آرد</p>
-              </div>
-              <div class="bayt">
-                <p>در این باغ از خدا خواهد دگر پیرانه‌سر، حافظ</p>
-                <p>نشیند بر لبِ جویی و سروی در کنار آرد</p>
-              </div>
-            </div>
+            <div class="poem-body" id="poemBody"></div>
 
             <div class="interpretation-box">
               <p class="interpretation-label">تفسیر کوتاه فال</p>
-              <p class="interpretation-text">
-                این فال می‌گوید قدر لحظه‌های گرم و همنشینی‌های صمیمی را بیشتر بدانی. دوستی‌های واقعی مثل درختی پربارند؛ هر چه با مهربانی و آرامش از آن‌ها مراقبت کنی، روزگار برایت بهار و دلخوشی بیشتری به همراه می‌آورد.
-              </p>
+              <p class="interpretation-text" id="interpretationText"></p>
+            </div>
+
+            <div class="fortune-personal-note">
+              <p>امیدوارم از این به بعد، سهمت از روزگار بیشتر خنده باشه و کمتر نگرانی.</p>
+              <p>امیدوارم اتفاقای قشنگ یکی‌یکی سر راهت قرار بگیرن و دلت همیشه بهونه‌ای برای خوشحال بودن داشته باشه. ❤️</p>
             </div>
           </article>
         </div>
 
         <p class="tap-hint" id="bookHint">
           <span class="pulse-dot" aria-hidden="true"></span>
-          <span>بزن روی دیوان حافظ تا فال باز بشه</span>
+          <span>یه حال‌وهوا انتخاب کن و بزن روی دیوان حافظ</span>
         </p>
 
         <div class="hafez-actions" id="hafezActions" hidden>
+          <button class="btn-ghost" id="anotherFortuneBtn" type="button">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="23 4 23 10 17 10"/>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+            </svg>
+            <span>یه فال دیگه بگیر</span>
+          </button>
           <button class="btn-primary" id="toFinalBtn" type="button">
             <span>بریم سراغ آخرین سورپرایز</span>
             <svg class="btn-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

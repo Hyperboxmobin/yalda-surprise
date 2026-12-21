@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1d040b">
+  <meta name="color-scheme" content="dark">
+
+  <title>یه شب به‌یادموندنی 🍉</title>
+  <meta name="description" content="یه سورپرایز کوچیک و گرم برای طولانی‌ترین شب سال — انار، پیام‌های صمیمی و یه فال حافظ به یاد یلدا.">
+
+  <!-- Open Graph / Telegram Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fa_IR">
+  <meta property="og:site_name" content="شب یلدا">
+  <meta property="og:title" content="یه شب به‌یادموندنی 🍉">
+  <meta property="og:description" content="یه سورپرایز کوچیک برای طولانی‌ترین شب سال... بزن روش تا باز بشه.">
+  <meta property="og:url" content="https://hyperboxmobin.github.io/yalda-surprise/">
+  <meta property="og:image" content="https://hyperboxmobin.github.io/yalda-surprise/assets/og-image.png">
+  <meta property="og:image:secure_url" content="https://hyperboxmobin.github.io/yalda-surprise/assets/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="طرح یلدایی با انار یاقوتی و متن یه شب به‌یادموندنی">
+
+  <!-- Twitter / Fallback Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="یه شب به‌یادموندنی 🍉">
+  <meta name="twitter:description" content="یه سورپرایز کوچیک برای طولانی‌ترین شب سال...">
+  <meta name="twitter:image" content="https://hyperboxmobin.github.io/yalda-surprise/assets/og-image.png">
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
+
+  <!-- Preload local Persian fonts (zero external runtime dependency) -->
+  <link rel="preload" href="./assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/Vazirmatn-Bold.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <!-- Atmospheric layers -->
+  <div class="bg-vignette" aria-hidden="true"></div>
+  <div class="bg-grain" aria-hidden="true"></div>
+  <canvas id="ambientCanvas" class="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Corner ornamental gold framing -->
+  <div class="corner-ornament corner-tr" aria-hidden="true"></div>
+  <div class="corner-ornament corner-tl" aria-hidden="true"></div>
+  <div class="corner-ornament corner-br" aria-hidden="true"></div>
+  <div class="corner-ornament corner-bl" aria-hidden="true"></div>
+
+  <!-- Optional Ambient Music Toggle (OFF by default, never autoplays) -->
+  <button
+    id="audioToggle"
+    class="audio-toggle"
+    type="button"
+    aria-label="پخش یا قطع موسیقی ملایم یلدا"
+    aria-pressed="false"
+    title="موسیقی ملایم (اختیاری)"
+  >
+    <span class="audio-icon" aria-hidden="true">
+      <svg class="icon-muted" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+        <line x1="23" y1="9" x2="17" y2="15"/>
+        <line x1="17" y1="9" x2="23" y2="15"/>
+      </svg>
+      <svg class="icon-playing" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+      </svg>
+    </span>
+    <span class="audio-label">نوای شب</span>
+  </button>
+
+  <main class="stage" id="stage">
+    <!-- ==================== SCREEN 1: WELCOME ==================== -->
+    <section class="screen screen-welcome is-active" id="screen-1" data-screen="1" aria-label="خوش‌آمدگویی">
+      <div class="welcome-card">
+        <div class="emblem-wrap" aria-hidden="true">
+          <div class="emblem-glow"></div>
+          <svg class="shamsa-emblem" viewBox="0 0 120 120" width="112" height="112">
+            <defs>
+              <linearGradient id="goldLine" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f9e3b4"/>
+                <stop offset="50%" stop-color="#dfa858"/>
+                <stop offset="100%" stop-color="#9e6c24"/>
+              </linearGradient>
+              <radialGradient id="rubyCore" cx="38%" cy="32%" r="65%">
+                <stop offset="0%" stop-color="#ec4d6c"/>
+                <stop offset="55%" stop-color="#9b102f"/>
+                <stop offset="100%" stop-color="#4e0617"/>
+              </radialGradient>
+            </defs>
+            <g class="shamsa-spin" stroke="url(#goldLine)" fill="none" stroke-width="1">
+              <circle cx="60" cy="60" r="50" stroke-opacity="0.45" stroke-dasharray="3 4"/>
+              <rect x="28" y="28" width="64" height="64" rx="2" stroke-opacity="0.55"/>
+              <rect x="28" y="28" width="64" height="64" rx="2" transform="rotate(45 60 60)" stroke-opacity="0.55"/>
+              <circle cx="60" cy="60" r="31" stroke-opacity="0.4"/>
+            </g>
+            <!-- Miniature stylized pomegranate emblem -->
+            <path d="M55.5 41 L54.5 34.5 L58.2 38 L60 32.5 L61.8 38 L65.5 34.5 L64.5 41 Z" fill="url(#goldLine)"/>
+            <path d="M60 40 C50.5 40, 44.5 47.5, 44.5 56.8 C44.5 66.2, 51.8 73, 60 73 C68.2 73, 75.5 66.2, 75.5 56.8 C75.5 47.5, 69.5 40, 60 40 Z" fill="url(#rubyCore)"/>
+            <ellipse cx="53.5" cy="52" rx="3.2" ry="6.5" transform="rotate(-18 53.5 52)" fill="#ffdde3" fill-opacity="0.28"/>
+            <circle cx="60" cy="83" r="1.8" fill="#f5d594"/>
+            <circle cx="60" cy="23" r="1.4" fill="#f5d594" fill-opacity="0.7"/>
+          </svg>
+        </div>
+
+        <p class="eyebrow">شب یلدا • طولانی‌ترین شب سال</p>
+        <h1 class="welcome-title">یه شب به‌یادموندنی</h1>
+        <div class="gold-divider" aria-hidden="true"><span></span><i class="diamond"></i><span></span></div>
+        <p class="welcome-subtitle">یه سورپرایز کوچیک برای طولانی‌ترین شب سال...</p>
+
+        <button class="btn-primary" id="startBtn" type="button">
+          <span>بزن بریم!</span>
+          <svg class="btn-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"/>
+            <polyline points="12 19 5 12 12 5"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 2: INTERACTIVE POMEGRANATE ==================== -->
+    <section class="screen screen-pomegranate" id="screen-2" data-screen="2" aria-label="انار یلدا" hidden>
+      <div class="screen-inner">
+        <p class="section-kicker">اولین قدم</p>
+        <h2 class="section-heading">یه دونه انار برات کنار گذاشتم</h2>
+
+        <div class="pomegranate-stage">
+          <div class="pom-halo" aria-hidden="true"></div>
+          <div class="seed-burst" id="seedBurst" aria-hidden="true"></div>
+
+          <button
+            class="pom-button"
+            id="pomegranateBtn"
+            type="button"
+            aria-label="برای باز کردن انار روی آن بزن"
+          >
+            <svg class="pom-svg" viewBox="0 0 320 320" width="280" height="280">
+              <defs>
+                <radialGradient id="skinLeft" cx="42%" cy="32%" r="68%">
+                  <stop offset="0%" stop-color="#e53c5d"/>
+                  <stop offset="38%" stop-color="#b51738"/>
+                  <stop offset="78%" stop-color="#6b0a21"/>
+                  <stop offset="100%" stop-color="#3c0412"/>
+                </radialGradient>
+                <radialGradient id="skinRight" cx="62%" cy="34%" r="68%">
+                  <stop offset="0%" stop-color="#cf2a4c"/>
+                  <stop offset="42%" stop-color="#9e1231"/>
+                  <stop offset="80%" stop-color="#5d081c"/>
+                  <stop offset="100%" stop-color="#34030f"/>
+                </radialGradient>
+                <linearGradient id="crownGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f2cd87"/>
+                  <stop offset="50%" stop-color="#c98534"/>
+                  <stop offset="100%" stop-color="#7c3d19"/>
+                </linearGradient>
+                <radialGradient id="pithGrad" cx="50%" cy="50%" r="55%">
+                  <stop offset="0%" stop-color="#fff4e5"/>
+                  <stop offset="70%" stop-color="#ebd2b9"/>
+                  <stop offset="100%" stop-color="#c99c80"/>
+                </radialGradient>
+                <radialGradient id="arilGlow" cx="35%" cy="30%" r="68%">
+                  <stop offset="0%" stop-color="#ff8da1"/>
+                  <stop offset="45%" stop-color="#d4143e"/>
+                  <stop offset="100%" stop-color="#64051a"/>
+                </radialGradient>
+                <radialGradient id="innerCoreGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ffdc97" stop-opacity="0.95"/>
+                  <stop offset="45%" stop-color="#ff5e7d" stop-opacity="0.55"/>
+                  <stop offset="100%" stop-color="#7a0a24" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+
+              <!-- Radiant core light revealed on open -->
+              <circle class="pom-inner-light" cx="160" cy="172" r="95" fill="url(#innerCoreGlow)"/>
+
+              <!-- Inner seeds heart cluster revealed behind halves -->
+              <g class="pom-seeds-core" id="pomSeedsCore"></g>
+
+              <!-- LEFT HALF -->
+              <g class="pom-half pom-half-left">
+                <!-- Stem + left crown -->
+                <path d="M160 88 L152 62 C148 53, 141 58, 143 68 L137 59 C133 56, 129 63, 134 74 L141 91 Z" fill="url(#crownGold)"/>
+                <!-- Outer left shell -->
+                <path d="M160 86 C115 84, 72 114, 65 162 C58 212, 86 262, 136 276 C146 279, 154 278, 160 274 L160 86 Z" fill="url(#skinLeft)"/>
+                <!-- Organic highlight -->
+                <path d="M114 118 C90 135, 81 168, 86 196 C89 170, 101 142, 122 126 Z" fill="#ffd9df" fill-opacity="0.22"/>
+                <ellipse cx="103" cy="148" rx="9" ry="22" transform="rotate(20 103 148)" fill="#ffe9ed" fill-opacity="0.2"/>
+                <!-- Subtle rim pith edge when open -->
+                <path class="pith-edge" d="M160 88 C154 118, 156 146, 152 178 C157 210, 153 242, 160 273" fill="none" stroke="url(#pithGrad)" stroke-width="5" stroke-linecap="round"/>
+                <!-- Tiny golden crack line before opening -->
+                <path class="crack-line" d="M160 95 L157 128 L161 156 L156 192 L161 226 L158 265" fill="none" stroke="#f7d89c" stroke-width="1.4" stroke-opacity="0.65" stroke-linecap="round"/>
+              </g>
+
+              <!-- RIGHT HALF -->
+              <g class="pom-half pom-half-right">
+                <!-- Right crown -->
+                <path d="M160 88 L168 60 C172 51, 179 56, 177 67 L184 58 C188 55, 192 63, 187 74 L179 91 Z" fill="url(#crownGold)"/>
+                <!-- Outer right shell -->
+                <path d="M160 86 C205 84, 248 114, 255 162 C262 212, 234 262, 184 276 C174 279, 166 278, 160 274 L160 86 Z" fill="url(#skinRight)"/>
+                <!-- Rim reflection -->
+                <path d="M214 128 C232 148, 239 178, 234 206 C230 182, 222 154, 206 135 Z" fill="#ffb8c6" fill-opacity="0.16"/>
+                <!-- Subtle rim pith edge when open -->
+                <path class="pith-edge" d="M160 88 C166 118, 164 146, 168 178 C163 210, 167 242, 160 273" fill="none" stroke="url(#pithGrad)" stroke-width="5" stroke-linecap="round"/>
+              </g>
+
+              <!-- Contact shadow -->
+              <ellipse class="pom-shadow" cx="160" cy="292" rx="76" ry="12" fill="#090104" fill-opacity="0.65"/>
+            </svg>
+          </button>
+        </div>
+
+        <p class="tap-hint" id="pomHint">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>بزن روی انار تا باز بشه</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 3: PERSONAL MESSAGES ==================== -->
+    <section class="screen screen-messages" id="screen-3" data-screen="3" aria-label="پیام‌های شب یلدا" hidden>
+      <div class="screen-inner">
+        <p class="section-kicker">چند جمله از ته دل</p>
+
+        <div class="message-card" id="messageCard" aria-live="polite">
+          <div class="message-ornament" aria-hidden="true">✦</div>
+          <p class="message-index" id="messageIndex">۱ از ۳</p>
+          <p class="message-text" id="messageText">
+            بعضی آدما بدون اینکه خودشون بدونن، حضورشون حال بعضی روزا رو قشنگ‌تر می‌کنه.
+          </p>
+          <div class="seed-steps" aria-hidden="true">
+            <span class="seed-step is-current" data-msg-dot="0"></span>
+            <span class="seed-step" data-msg-dot="1"></span>
+            <span class="seed-step" data-msg-dot="2"></span>
+          </div>
+        </div>
+
+        <div class="message-actions">
+          <button class="btn-primary" id="nextMsgBtn" type="button">
+            <span id="nextMsgLabel">پیام بعدی</span>
+            <svg class="btn-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="19" y1="12" x2="5" y2="12"/>
+              <polyline points="12 19 5 12 12 5"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 4: HAFEZ FORTUNE ==================== -->
+    <section class="screen screen-hafez" id="screen-4" data-screen="4" aria-label="فال حافظ" hidden>
+      <div class="screen-inner hafez-inner">
+        <p class="section-kicker">رسم شیرین یلدا</p>
+        <h2 class="section-heading">وقت فال حافظه</h2>
+
+        <div class="book-stage" id="bookStage">
+          <!-- Closed Book Button -->
+          <button
+            class="hafez-book"
+            id="hafezBookBtn"
+            type="button"
+            aria-label="برای باز کردن دیوان حافظ روی کتاب بزن"
+          >
+            <div class="book-spine" aria-hidden="true"></div>
+            <div class="book-pages-edge" aria-hidden="true"></div>
+            <div class="book-ribbon" aria-hidden="true"></div>
+
+            <div class="book-cover">
+              <div class="cover-border">
+                <span class="cover-corner ct-r"></span>
+                <span class="cover-corner ct-l"></span>
+                <span class="cover-corner cb-r"></span>
+                <span class="cover-corner cb-l"></span>
+
+                <div class="cover-shamsa" aria-hidden="true">
+                  <svg viewBox="0 0 100 100" width="90" height="90">
+                    <g fill="none" stroke="#f0c97a" stroke-width="1.2">
+                      <circle cx="50" cy="50" r="38" stroke-opacity="0.75"/>
+                      <rect x="24" y="24" width="52" height="52" stroke-opacity="0.8"/>
+                      <rect x="24" y="24" width="52" height="52" transform="rotate(45 50 50)" stroke-opacity="0.8"/>
+                      <circle cx="50" cy="50" r="19" fill="#5d0c20" fill-opacity="0.85"/>
+                      <circle cx="50" cy="50" r="11" stroke-dasharray="2 2"/>
+                    </g>
+                    <text x="50" y="54" text-anchor="middle" fill="#f7dca2" font-size="11" font-family="Vazirmatn, Tahoma, sans-serif" font-weight="700">حافظ</text>
+                  </svg>
+                </div>
+
+                <span class="cover-title">دیوان حافظ</span>
+                <span class="cover-sub">خواجه شمس‌الدین محمد شیرازی</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Open Book Parchment Reveal -->
+          <article class="fortune-sheet" id="fortuneSheet" aria-live="polite" hidden>
+            <div class="fortune-header">
+              <span class="fortune-badge">فال یلدای تو</span>
+              <h3 class="fortune-ref">خواجه حافظ شیرازی — دیوان حافظ، غزل ۱۱۵</h3>
+            </div>
+
+            <div class="poem-body">
+              <div class="bayt is-featured">
+                <p>درختِ دوستی بنشان که کامِ دل به بار آرد</p>
+                <p>نهالِ دشمنی بَرکَن که رنج بی‌شمار آرد</p>
+              </div>
+              <div class="bayt">
+                <p>چو مهمانِ خراباتی به عزت باش با رندان</p>
+                <p>که دردِ سر کشی جانا! گرت مستی خمار آرد</p>
+              </div>
+              <div class="bayt is-featured">
+                <p>شبِ صحبت غنیمت دان که بعد از روزگارِ ما</p>
+                <p>بسی گردش کُنَد گردون، بسی لیل و نهار آرد</p>
+              </div>
+              <div class="bayt">
+                <p>عَماری‌دارِ لیلی را که مَهدِ ماه در حکم است</p>
+                <p>خدا را در دل اندازش که بر مجنون گذار آرد</p>
+              </div>
+              <div class="bayt">
+                <p>بهارِ عمر خواه ای دل! و گر نه این چمن هر سال</p>
+                <p>چو نسرین صد گل آرد بار و چون بلبل هِزار آرد</p>
+              </div>
+              <div class="bayt">
+                <p>خدا را چون دلِ ریشم قراری بست با زلفت</p>
+                <p>بفرما لعلِ نوشین را که زودش با قرار آرد</p>
+              </div>
+              <div class="bayt">
+                <p>در این باغ از خدا خواهد دگر پیرانه‌سر، حافظ</p>
+                <p>نشیند بر لبِ جویی و سروی در کنار آرد</p>
+              </div>
+            </div>
+
+            <div class="interpretation-box">
+              <p class="interpretation-label">تفسیر کوتاه فال</p>
+              <p class="interpretation-text">
+                این فال می‌گوید قدر لحظه‌های گرم و همنشینی‌های صمیمی را بیشتر بدانی. دوستی‌های واقعی مثل درختی پربارند؛ هر چه با مهربانی و آرامش از آن‌ها مراقبت کنی، روزگار برایت بهار و دلخوشی بیشتری به همراه می‌آورد.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <p class="tap-hint" id="bookHint">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>بزن روی دیوان حافظ تا فال باز بشه</span>
+        </p>
+
+        <div class="hafez-actions" id="hafezActions" hidden>
+          <button class="btn-primary" id="toFinalBtn" type="button">
+            <span>بریم سراغ آخرین سورپرایز</span>
+            <svg class="btn-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="19" y1="12" x2="5" y2="12"/>
+              <polyline points="12 19 5 12 12 5"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 5: FINAL SURPRISE ==================== -->
+    <section class="screen screen-final" id="screen-5" data-screen="5" aria-label="پیام پایانی شب یلدا" hidden>
+      <div class="celebration-glow" aria-hidden="true"></div>
+      <div class="final-card">
+        <div class="final-seal" aria-hidden="true">
+          <span class="final-seal-ring"></span>
+          <span class="final-seal-core">یلدا</span>
+        </div>
+
+        <div class="final-message">
+          <p class="final-line final-line-1">
+            بعضی آدما بدون اینکه خودشون بدونن، حضورشون حال بعضی روزا رو قشنگ‌تر می‌کنه. 🍉
+          </p>
+          <p class="final-line final-line-2">
+            امیدوارم توی بلندترین شب سال، دلت گرم، لبت خندون و روزهای پیش روت پر از اتفاقای خوب باشه.
+          </p>
+          <p class="final-wish final-line-3">یلدات مبارک! ❤️</p>
+        </div>
+
+        <div class="gold-divider" aria-hidden="true"><span></span><i class="diamond"></i><span></span></div>
+
+        <button class="btn-ghost" id="replayBtn" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="23 4 23 10 17 10"/>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+          </svg>
+          <span>دوباره از اول ببینم</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Discreet navigation progress indicator -->
+  <nav class="progress-dots" aria-label="مراحل تجربه">
+    <button type="button" class="progress-dot is-active" data-goto="1" aria-label="صفحه خوش‌آمدگویی"></button>
+    <button type="button" class="progress-dot" data-goto="2" aria-label="انار یلدا"></button>
+    <button type="button" class="progress-dot" data-goto="3" aria-label="پیام‌های صمیمی"></button>
+    <button type="button" class="progress-dot" data-goto="4" aria-label="فال حافظ"></button>
+    <button type="button" class="progress-dot" data-goto="5" aria-label="پیام پایانی"></button>
+  </nav>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

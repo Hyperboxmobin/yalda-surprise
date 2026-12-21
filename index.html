@@ -259,23 +259,14 @@
         <p class="section-kicker">رسم شیرین یلدا</p>
         <h2 class="section-heading">وقت فال حافظه</h2>
 
-        <!-- Curated gentle categories -->
-        <div class="fortune-categories" id="fortuneCategories" role="group" aria-label="انتخاب حال‌وهوای فال">
-          <button type="button" class="category-chip is-selected" data-category="bright-days" aria-pressed="true">روزهای روشن</button>
-          <button type="button" class="category-chip" data-category="peace-of-heart" aria-pressed="false">آرامش دل</button>
-          <button type="button" class="category-chip" data-category="spring-again" aria-pressed="false">بهار دوباره</button>
-          <button type="button" class="category-chip" data-category="hope-patience" aria-pressed="false">امید و صبر</button>
-          <button type="button" class="category-chip" data-category="good-people" aria-pressed="false">آدم‌های خوب</button>
-          <button type="button" class="category-chip" data-category="beautiful-tomorrow" aria-pressed="false">فردای قشنگ</button>
-        </div>
-
         <div class="book-stage" id="bookStage">
+          <div class="book-aura" aria-hidden="true"></div>
           <!-- Closed Book Button -->
           <button
             class="hafez-book"
             id="hafezBookBtn"
             type="button"
-            aria-label="برای باز کردن دیوان حافظ روی کتاب بزن"
+            aria-label="یه نیت کن و دیوان حافظ رو باز کن"
           >
             <div class="book-spine" aria-hidden="true"></div>
             <div class="book-pages-edge" aria-hidden="true"></div>
@@ -310,7 +301,7 @@
           <!-- Open Book Parchment Reveal -->
           <article class="fortune-sheet" id="fortuneSheet" aria-live="polite" hidden>
             <div class="fortune-header">
-              <span class="fortune-badge" id="fortuneBadge">روزهای روشن</span>
+              <span class="fortune-badge">فال یلدای تو</span>
               <h3 class="fortune-ref" id="fortuneRef">خواجه حافظ شیرازی — دیوان حافظ</h3>
             </div>
 
@@ -330,16 +321,12 @@
 
         <p class="tap-hint" id="bookHint">
           <span class="pulse-dot" aria-hidden="true"></span>
-          <span>یه حال‌وهوا انتخاب کن و بزن روی دیوان حافظ</span>
+          <span>یه نیت کن و دیوان رو باز کن...</span>
         </p>
 
         <div class="hafez-actions" id="hafezActions" hidden>
           <button class="btn-ghost" id="anotherFortuneBtn" type="button">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="23 4 23 10 17 10"/>
-              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
-            </svg>
-            <span>یه فال دیگه بگیر</span>
+            <span>یه فال دیگه بگیر 🍉</span>
           </button>
           <button class="btn-primary" id="toFinalBtn" type="button">
             <span>بریم سراغ آخرین سورپرایز</span>

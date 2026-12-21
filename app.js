@@ -40,11 +40,9 @@
   const nextMsgLabel = document.getElementById('nextMsgLabel');
   const hafezBookBtn = document.getElementById('hafezBookBtn');
   const fortuneSheet = document.getElementById('fortuneSheet');
-  const fortuneBadge = document.getElementById('fortuneBadge');
   const fortuneRef = document.getElementById('fortuneRef');
   const poemBody = document.getElementById('poemBody');
   const interpretationText = document.getElementById('interpretationText');
-  const categoryChips = Array.from(document.querySelectorAll('.category-chip'));
   const anotherFortuneBtn = document.getElementById('anotherFortuneBtn');
   const bookHint = document.getElementById('bookHint');
   const hafezActions = document.getElementById('hafezActions');
@@ -52,163 +50,133 @@
   const replayBtn = document.getElementById('replayBtn');
   const audioToggle = document.getElementById('audioToggle');
 
-  /* -------------------- CURATED AUTHENTIC HAFEZ COLLECTION -------------------- */
+  /* -------------------- CURATED AUTHENTIC HAFEZ FORTUNES -------------------- */
   // All verses verified against Divan-e Hafez (Qazvini-Ghani / Ganjoor edition).
-  const HAFEZ_CATEGORIES = {
-    'bright-days': {
-      label: 'روزهای روشن',
-      poems: [
-        {
-          id: 'bd-179',
-          ref: 'خواجه حافظ شیرازی — گزیدهٔ غزل ۱۷۹',
-          bayts: [
-            { featured: true, lines: ['رسید مژده که ایّامِ غم نخواهد ماند', 'چنان نماند، چنین نیز هم نخواهد ماند'] },
-            { featured: false, lines: ['بدین رواقِ زبرجد نوشته‌اند به زر', 'که «جز نکوییِ اهلِ کَرَم نخواهد ماند»'] },
-            { featured: false, lines: ['ز مهربانیِ جانان طمع مبر حافظ!', 'که نقشِ جور و نشانِ ستم نخواهد ماند'] }
-          ],
-          interpretation: 'اگر روزهای گذشته سنگین‌تر از همیشه بوده‌اند، این شعر یادآوری آرامی است که هیچ فصل سختی همیشگی نیست. مهربانی و کارهای خوب اثرشان ماندگارتر از هر نگرانی‌ای است، و آرام‌آرام جای خودشان را در روزهای پیش رو پیدا می‌کنند.'
-        },
-        {
-          id: 'bd-167',
-          ref: 'خواجه حافظ شیرازی — گزیدهٔ غزل ۱۶۷',
-          bayts: [
-            { featured: true, lines: ['ستاره‌ای بدرخشید و ماهِ مجلس شد', 'دل رمیدهٔ ما را رفیق و مونس شد'] },
-            { featured: false, lines: ['به صدرِ مَصطَبه‌ام می‌نِشانَد اکنون دوست', 'گدایِ شهر نِگَه کُن که میرِ مجلس شد'] },
-            { featured: false, lines: ['چو زر عزیزِ وجود است نظمِ من، آری', 'قبولِ دولتیان کیمیایِ این مس شد'] }
-          ],
-          interpretation: 'گاهی حتی یک نور کوچک وسط یک شب طولانی کافی است تا حال فضا عوض شود. حضور آدم‌های خوب و لحظه‌های سادهٔ دلگرمی، می‌توانند آرام‌آرام دوباره روشنایی را به روزهایت برگردانند.'
-        }
-      ]
+  const HAFEZ_FORTUNES = [
+    {
+      id: 'hf-255a',
+      ref: 'خواجه حافظ شیرازی — گزیدهٔ غزل ۲۵۵',
+      bayts: [
+        { featured: true, lines: ['یوسفِ گم‌گشته بازآید به کنعان، غم مخور', 'کلبهٔ احزان شَوَد روزی گلستان، غم مخور'] },
+        { featured: false, lines: ['ای دل غمدیده، حالت بِه شود، دل بَد مکن', 'وین سرِ شوریده باز آید به سامان غم مخور'] },
+        { featured: false, lines: ['گر بهارِ عمر باشد باز بر تختِ چمن', 'چتر گل در سر کَشی، ای مرغِ خوشخوان غم مخور'] }
+      ],
+      interpretation: 'صبر یعنی فقط قدم‌به‌قدم جلو رفتن، حتی وقتی همه چیز مبهم است. قرار نیست یک‌شبه همه‌چیز آسان شود؛ اما حافظ با لحنی مهربان یادت می‌آورد که روزهای آرام‌تر و روشن‌تر هم در همین مسیر حضور دارند.'
     },
-    'peace-of-heart': {
-      label: 'آرامش دل',
-      poems: [
-        {
-          id: 'ph-255b',
-          ref: 'خواجه حافظ شیرازی — گزیدهٔ غزل ۲۵۵',
-          bayts: [
-            { featured: true, lines: ['دورِ گردون گر دو روزی بر مرادِ ما نرفت', 'دائماً یکسان نباشد حالِ دوران غم مخور'] },
-            { featured: false, lines: ['هان مَشو نومید چون واقِف نِه‌ای از سِرِّ غیب', 'باشد اندر پرده بازی‌هایِ پنهان غم مخور'] },
-            { featured: false, lines: ['گرچه منزل بس خطرناک است و مقصد بس بعید', 'هیچ راهی نیست کآن را نیست پایان، غم مخور'] }
-          ],
-          interpretation: 'قرار نیست همیشه همه چیز مطابق خواستهٔ ما پیش برود و خسته شدن در روزهای شلوغ و پرفکر کاملاً طبیعی است. این بیت‌ها فقط می‌خواهند کنارت بایستند و یادآوری کنند که این روزها هم در حرکت‌اند و قرار نیست همیشه همین‌طور سنگین بمانند.'
-        },
-        {
-          id: 'ph-25',
-          ref: 'خواجه حافظ شیرازی — گزیدهٔ غزل ۲۵',
-          bayts: [
-            { featured: false, lines: ['شکفته شد گُل حَمرا و گشت بلبل، مست', 'صَلایِ سرخوشی ای صوفیانِ باده‌پرست!'] },
-            { featured: true, lines: ['به هست و نیست مَرنجان ضمیر و خوش می‌باش!', 'که نیستی‌ست سرانجامِ هر کمال که هست'] },
-            { featured: false, lines: ['زبانِ کِلکِ تو، «حافظ»! چه شُکرِ آن گوید؟', 'که گفتهٔ سخنت می‌بَرند دست به دست'] }
-          ],
-          interpretation: 'لازم نیست همهٔ بار فکرها و نگرانی‌های دنیا را یک‌جا روی دوش خودت نگه داری. گاهی یک نفس عمیق و اجازه دادن به خودت برای چند دقیقه آرامش، بیش از هر چیزی به دلت کمک می‌کند.'
-        }
-      ]
+    {
+      id: 'hf-179',
+      ref: 'خواجه حافظ شیرازی — گزیدهٔ غزل ۱۷۹',
+      bayts: [
+        { featured: true, lines: ['رسید مژده که ایّامِ غم نخواهد ماند', 'چنان نماند، چنین نیز هم نخواهد ماند'] },
+        { featured: false, lines: ['بدین رواقِ زبرجد نوشته‌اند به زر', 'که «جز نکوییِ اهلِ کَرَم نخواهد ماند»'] },
+        { featured: false, lines: ['ز مهربانیِ جانان طمع مبر حافظ!', 'که نقشِ جور و نشانِ ستم نخواهد ماند'] }
+      ],
+      interpretation: 'اگر روزهای گذشته سنگین‌تر از همیشه بوده‌اند، این شعر یادآوری آرامی است که هیچ فصل سختی همیشگی نیست. مهربانی و کارهای خوب اثرشان ماندگارتر از هر نگرانی‌ای است، و آرام‌آرام جای خودشان را در روزهای پیش رو پیدا می‌کنند.'
     },
-    'spring-again': {
-      label: 'بهار دوباره',
-      poems: [
-        {
-          id: 'sa-164',
-          ref: 'خواجه حافظ شیرازی — گزیدهٔ غزل ۱۶۴',
-          bayts: [
-            { featured: true, lines: ['نفس باد صبا مشک‌فشان خواهد شد', 'عالم پیر دگرباره جوان خواهد شد'] },
-            { featured: false, lines: ['ارغوان جام عقیقی به سمن خواهد داد', 'چشم نرگس به شقایق نگران خواهد شد'] },
-            { featured: false, lines: ['گل عزیز است غنیمت شمریدش صحبت', 'که به باغ آمد از این راه و از آن خواهد شد'] }
-          ],
-          interpretation: 'زمستان هر قدر هم طولانی باشد، طبیعتِ خودش را دارد و بهار بالاخره از راه می‌رسد. حق داری خسته باشی، اما این شعر به نرمی یادت می‌اندازد که بعد از هر فصل سرد، دوباره نوبت تازگی و جوانه زدن است.'
-        },
-        {
-          id: 'sa-174',
-          ref: 'خواجه حافظ شیرازی — گزیدهٔ غزل ۱۷۴',
-          bayts: [
-            { featured: true, lines: ['مژده ای دل که دگر بادِ صبا بازآمد', 'هدهد خوش‌خبر از طَرْفِ سبا بازآمد'] },
-            { featured: false, lines: ['برکش ای مرغِ سحر نغمهٔ داوودی باز', 'که سلیمانِ گل از بادِ هوا بازآمد'] },
-            { featured: false, lines: ['چشمِ من در رهِ این قافلهٔ راه بماند', 'تا به گوشِ دلم آوازِ دَرا بازآمد'] }
-          ],
-          interpretation: 'گاه یک خبر کوچک و ساده، مثل وزیدن یک نسیم تازه، می‌تواند روحیه را کمی سبک‌تر کند. به خودت زمان بده؛ حتی دلگرمی‌های آرام و کوچک هم ارزشمندند و کم‌کم حالِ دل را بهتر می‌کنند.'
-        }
-      ]
+    {
+      id: 'hf-255b',
+      ref: 'خواجه حافظ شیرازی — گزیدهٔ غزل ۲۵۵',
+      bayts: [
+        { featured: true, lines: ['دورِ گردون گر دو روزی بر مرادِ ما نرفت', 'دائماً یکسان نباشد حالِ دوران غم مخور'] },
+        { featured: false, lines: ['هان مَشو نومید چون واقِف نِه‌ای از سِرِّ غیب', 'باشد اندر پرده بازی‌هایِ پنهان غم مخور'] },
+        { featured: false, lines: ['گرچه منزل بس خطرناک است و مقصد بس بعید', 'هیچ راهی نیست کآن را نیست پایان، غم مخور'] }
+      ],
+      interpretation: 'قرار نیست همیشه همه چیز مطابق خواستهٔ ما پیش برود و خسته شدن در روزهای شلوغ و پرفکر کاملاً طبیعی است. این بیت‌ها فقط می‌خواهند کنارت بایستند و یادآوری کنند که این روزها هم در حرکت‌اند و قرار نیست همیشه همین‌طور سنگین بمانند.'
     },
-    'hope-patience': {
-      label: 'امید و صبر',
-      poems: [
-        {
-          id: 'hp-255a',
-          ref: 'خواجه حافظ شیرازی — گزیدهٔ غزل ۲۵۵',
-          bayts: [
-            { featured: true, lines: ['یوسفِ گم‌گشته بازآید به کنعان، غم مخور', 'کلبهٔ احزان شَوَد روزی گلستان، غم مخور'] },
-            { featured: false, lines: ['ای دل غمدیده، حالت بِه شود، دل بَد مکن', 'وین سرِ شوریده باز آید به سامان غم مخور'] },
-            { featured: false, lines: ['گر بهارِ عمر باشد باز بر تختِ چمن', 'چتر گل در سر کَشی، ای مرغِ خوشخوان غم مخور'] }
-          ],
-          interpretation: 'صبر یعنی فقط قدم‌به‌قدم جلو رفتن، حتی وقتی همه چیز مبهم است. قرار نیست یک‌شبه همه‌چیز آسان شود؛ اما حافظ با لحنی مهربان یادت می‌آورد که روزهای آرام‌تر و روشن‌تر هم در همین مسیر حضور دارند.'
-        },
-        {
-          id: 'hp-374',
-          ref: 'خواجه حافظ شیرازی — گزیدهٔ غزل ۳۷۴',
-          bayts: [
-            { featured: true, lines: ['بیا تا گل برافشانیم و می در ساغر اندازیم', 'فلک را سقف بشکافیم و طرحی نو دراندازیم'] },
-            { featured: false, lines: ['شراب ارغوانی را گلاب اندر قدح ریزیم', 'نسیم عطرگردان را، شکر در مِجمَر اندازیم'] },
-            { featured: false, lines: ['چو در دست است رودی خوش، بزن مطرب سرودی خوش', 'که دست‌افشان غزل خوانیم و پاکوبان سر اندازیم'] }
-          ],
-          interpretation: 'وقتی زمانش برسد، آدم دوباره می‌تواند از نو نفس بکشد و برای روزهای تازه برنامه بچیند. هیچ ایرادی ندارد اگر فعلاً فقط استراحت کنی؛ همین که در این مسیر ایستاده‌ای، خیلی ارزشمند است.'
-        }
-      ]
+    {
+      id: 'hf-164',
+      ref: 'خواجه حافظ شیرازی — گزیدهٔ غزل ۱۶۴',
+      bayts: [
+        { featured: true, lines: ['نفس باد صبا مشک‌فشان خواهد شد', 'عالم پیر دگرباره جوان خواهد شد'] },
+        { featured: false, lines: ['ارغوان جام عقیقی به سمن خواهد داد', 'چشم نرگس به شقایق نگران خواهد شد'] },
+        { featured: false, lines: ['گل عزیز است غنیمت شمریدش صحبت', 'که به باغ آمد از این راه و از آن خواهد شد'] }
+      ],
+      interpretation: 'زمستان هر قدر هم طولانی باشد، طبیعتِ خودش را دارد و بهار بالاخره از راه می‌رسد. حق داری خسته باشی، اما این شعر به نرمی یادت می‌اندازد که بعد از هر فصل سرد، دوباره نوبت تازگی و جوانه زدن است.'
     },
-    'good-people': {
-      label: 'آدم‌های خوب',
-      poems: [
-        {
-          id: 'gp-115',
-          ref: 'خواجه حافظ شیرازی — گزیدهٔ غزل ۱۱۵',
-          bayts: [
-            { featured: true, lines: ['درختِ دوستی بنشان که کامِ دل به بار آرد', 'نهالِ دشمنی بَرکَن که رنج بی‌شمار آرد'] },
-            { featured: true, lines: ['شبِ صحبت غنیمت دان که بعد از روزگارِ ما', 'بسی گردش کُنَد گردون، بسی لیل و نهار آرد'] },
-            { featured: false, lines: ['بهارِ عمر خواه ای دل! و گر نه این چمن هر سال', 'چو نسرین صد گل آرد بار و چون بلبل هِزار آرد'] }
-          ],
-          interpretation: 'در روزهای پرفکر، حضور آدم‌های مهربان و بی‌توقع بزرگ‌ترین تکیه‌گاه است. تو هم از همان آدم‌هایی هستی که بودنت به دیگران گرما می‌دهد و این مهربانی هیچ‌وقت بی‌اثر نمی‌ماند.'
-        },
-        {
-          id: 'gp-5',
-          ref: 'خواجه حافظ شیرازی — گزیدهٔ غزل ۵',
-          bayts: [
-            { featured: false, lines: ['ده‌روزه مِهر گردون افسانه است و افسون', 'نیکی به جای یاران فرصت شمار یارا'] },
-            { featured: true, lines: ['آسایش دو گیتی تفسیر این دو حرف است', 'با دوستان مروت با دشمنان مدارا'] },
-            { featured: false, lines: ['خوبان پارسی‌گو بخشندگان عمرند', 'ساقی بده بشارت رندان پارسا را'] }
-          ],
-          interpretation: 'ارزش حقیقی زندگی در همین همراهی‌های ساده و محبت‌های صادقانه است. هر گاه احساس تنهایی یا سنگینی کردی، یادت باشد کسانی هستند که برایت از ته دل آرزوی حال خوب دارند.'
-        }
-      ]
+    {
+      id: 'hf-115',
+      ref: 'خواجه حافظ شیرازی — گزیدهٔ غزل ۱۱۵',
+      bayts: [
+        { featured: true, lines: ['درختِ دوستی بنشان که کامِ دل به بار آرد', 'نهالِ دشمنی بَرکَن که رنج بی‌شمار آرد'] },
+        { featured: true, lines: ['شبِ صحبت غنیمت دان که بعد از روزگارِ ما', 'بسی گردش کُنَد گردون، بسی لیل و نهار آرد'] },
+        { featured: false, lines: ['بهارِ عمر خواه ای دل! و گر نه این چمن هر سال', 'چو نسرین صد گل آرد بار و چون بلبل هِزار آرد'] }
+      ],
+      interpretation: 'در روزهای پرفکر، حضور آدم‌های مهربان و بی‌توقع بزرگ‌ترین تکیه‌گاه است. تو هم از همان آدم‌هایی هستی که بودنت به دیگران گرما می‌دهد و این مهربانی هیچ‌وقت بی‌اثر نمی‌ماند.'
     },
-    'beautiful-tomorrow': {
-      label: 'فردای قشنگ',
-      poems: [
-        {
-          id: 'bt-18',
-          ref: 'خواجه حافظ شیرازی — گزیدهٔ غزل ۱۸',
-          bayts: [
-            { featured: true, lines: ['ساقیا آمدن عید مبارک بادت', 'وان مواعید که کردی مرواد از یادت'] },
-            { featured: false, lines: ['شادی مجلسیان در قدم و مقدم توست', 'جای غم باد، مر آن دل که نخواهد شادت'] },
-            { featured: false, lines: ['شکر ایزد که ز تاراج خزان رخنه نیافت', 'بوستان سمن و سرو و گل و شمشادت'] }
-          ],
-          interpretation: 'این شعر شبیه یک دعای خیر صمیمی برای روزهای پیش روست؛ برای لحظه‌هایی که دوباره با خیال راحت‌تر لبخند بزنی و اتفاق‌های شیرین آرام‌آرام سر راهت قرار بگیرند.'
-        },
-        {
-          id: 'bt-295',
-          ref: 'خواجه حافظ شیرازی — گزیدهٔ غزل ۲۹۵',
-          bayts: [
-            { featured: true, lines: ['سَحَر به بویِ گلستان دَمی شدم در باغ', 'که تا چو بلبلِ بیدل کُنَم عِلاجِ دِماغ'] },
-            { featured: false, lines: ['به جلوهٔ گلِ سوری نگاه می‌کردم', 'که بود در شبِ تیره به روشنی چو چراغ'] },
-            { featured: false, lines: ['نشاط و عیش و جوانی چو گل غنیمت دان', 'که حافظا نبود بر رسول غیر بلاغ'] }
-          ],
-          interpretation: 'فرداهای قشنگ همیشه با اتفاق‌های بزرگ شروع نمی‌شوند؛ گاهی از یک صبح آرام، یک پیاده‌روی کوتاه، یا یک خندهٔ بی‌دلیل آغاز می‌شوند. دلت لایق همین لحظه‌های سبک و شیرین است.'
-        }
-      ]
+    {
+      id: 'hf-167',
+      ref: 'خواجه حافظ شیرازی — گزیدهٔ غزل ۱۶۷',
+      bayts: [
+        { featured: true, lines: ['ستاره‌ای بدرخشید و ماهِ مجلس شد', 'دل رمیدهٔ ما را رفیق و مونس شد'] },
+        { featured: false, lines: ['به صدرِ مَصطَبه‌ام می‌نِشانَد اکنون دوست', 'گدایِ شهر نِگَه کُن که میرِ مجلس شد'] },
+        { featured: false, lines: ['چو زر عزیزِ وجود است نظمِ من، آری', 'قبولِ دولتیان کیمیایِ این مس شد'] }
+      ],
+      interpretation: 'گاهی حتی یک نور کوچک وسط یک شب طولانی کافی است تا حال فضا عوض شود. حضور آدم‌های خوب و لحظه‌های سادهٔ دلگرمی، می‌توانند آرام‌آرام دوباره روشنایی را به روزهایت برگردانند.'
+    },
+    {
+      id: 'hf-174',
+      ref: 'خواجه حافظ شیرازی — گزیدهٔ غزل ۱۷۴',
+      bayts: [
+        { featured: true, lines: ['مژده ای دل که دگر بادِ صبا بازآمد', 'هدهد خوش‌خبر از طَرْفِ سبا بازآمد'] },
+        { featured: false, lines: ['برکش ای مرغِ سحر نغمهٔ داوودی باز', 'که سلیمانِ گل از بادِ هوا بازآمد'] },
+        { featured: false, lines: ['چشمِ من در رهِ این قافلهٔ راه بماند', 'تا به گوشِ دلم آوازِ دَرا بازآمد'] }
+      ],
+      interpretation: 'گاه یک خبر کوچک و ساده، مثل وزیدن یک نسیم تازه، می‌تواند روحیه را کمی سبک‌تر کند. به خودت زمان بده؛ حتی دلگرمی‌های آرام و کوچک هم ارزشمندند و کم‌کم حالِ دل را بهتر می‌کنند.'
+    },
+    {
+      id: 'hf-374',
+      ref: 'خواجه حافظ شیرازی — گزیدهٔ غزل ۳۷۴',
+      bayts: [
+        { featured: true, lines: ['بیا تا گل برافشانیم و می در ساغر اندازیم', 'فلک را سقف بشکافیم و طرحی نو دراندازیم'] },
+        { featured: false, lines: ['شراب ارغوانی را گلاب اندر قدح ریزیم', 'نسیم عطرگردان را، شکر در مِجمَر اندازیم'] },
+        { featured: false, lines: ['چو در دست است رودی خوش، بزن مطرب سرودی خوش', 'که دست‌افشان غزل خوانیم و پاکوبان سر اندازیم'] }
+      ],
+      interpretation: 'وقتی زمانش برسد، آدم دوباره می‌تواند از نو نفس بکشد و برای روزهای تازه برنامه بچیند. هیچ ایرادی ندارد اگر فعلاً فقط استراحت کنی؛ همین که در این مسیر ایستاده‌ای، خیلی ارزشمند است.'
+    },
+    {
+      id: 'hf-25',
+      ref: 'خواجه حافظ شیرازی — گزیدهٔ غزل ۲۵',
+      bayts: [
+        { featured: false, lines: ['شکفته شد گُل حَمرا و گشت بلبل، مست', 'صَلایِ سرخوشی ای صوفیانِ باده‌پرست!'] },
+        { featured: true, lines: ['به هست و نیست مَرنجان ضمیر و خوش می‌باش!', 'که نیستی‌ست سرانجامِ هر کمال که هست'] },
+        { featured: false, lines: ['زبانِ کِلکِ تو، «حافظ»! چه شُکرِ آن گوید؟', 'که گفتهٔ سخنت می‌بَرند دست به دست'] }
+      ],
+      interpretation: 'لازم نیست همهٔ بار فکرها و نگرانی‌های دنیا را یک‌جا روی دوش خودت نگه داری. گاهی یک نفس عمیق و اجازه دادن به خودت برای چند دقیقه آرامش، بیش از هر چیزی به دلت کمک می‌کند.'
+    },
+    {
+      id: 'hf-5',
+      ref: 'خواجه حافظ شیرازی — گزیدهٔ غزل ۵',
+      bayts: [
+        { featured: false, lines: ['ده‌روزه مِهر گردون افسانه است و افسون', 'نیکی به جای یاران فرصت شمار یارا'] },
+        { featured: true, lines: ['آسایش دو گیتی تفسیر این دو حرف است', 'با دوستان مروت با دشمنان مدارا'] },
+        { featured: false, lines: ['خوبان پارسی‌گو بخشندگان عمرند', 'ساقی بده بشارت رندان پارسا را'] }
+      ],
+      interpretation: 'ارزش حقیقی زندگی در همین همراهی‌های ساده و محبت‌های صادقانه است. هر گاه احساس تنهایی یا سنگینی کردی، یادت باشد کسانی هستند که برایت از ته دل آرزوی حال خوب دارند.'
+    },
+    {
+      id: 'hf-18',
+      ref: 'خواجه حافظ شیرازی — گزیدهٔ غزل ۱۸',
+      bayts: [
+        { featured: true, lines: ['ساقیا آمدن عید مبارک بادت', 'وان مواعید که کردی مرواد از یادت'] },
+        { featured: false, lines: ['شادی مجلسیان در قدم و مقدم توست', 'جای غم باد، مر آن دل که نخواهد شادت'] },
+        { featured: false, lines: ['شکر ایزد که ز تاراج خزان رخنه نیافت', 'بوستان سمن و سرو و گل و شمشادت'] }
+      ],
+      interpretation: 'این شعر شبیه یک دعای خیر صمیمی برای روزهای پیش روست؛ برای لحظه‌هایی که دوباره با خیال راحت‌تر لبخند بزنی و اتفاق‌های شیرین آرام‌آرام سر راهت قرار بگیرند.'
+    },
+    {
+      id: 'hf-295',
+      ref: 'خواجه حافظ شیرازی — گزیدهٔ غزل ۲۹۵',
+      bayts: [
+        { featured: true, lines: ['سَحَر به بویِ گلستان دَمی شدم در باغ', 'که تا چو بلبلِ بیدل کُنَم عِلاجِ دِماغ'] },
+        { featured: false, lines: ['به جلوهٔ گلِ سوری نگاه می‌کردم', 'که بود در شبِ تیره به روشنی چو چراغ'] },
+        { featured: false, lines: ['نشاط و عیش و جوانی چو گل غنیمت دان', 'که حافظا نبود بر رسول غیر بلاغ'] }
+      ],
+      interpretation: 'فرداهای قشنگ همیشه با اتفاق‌های بزرگ شروع نمی‌شوند؛ گاهی از یک صبح آرام، یک پیاده‌روی کوتاه، یا یک خندهٔ بی‌دلیل آغاز می‌شوند. دلت لایق همین لحظه‌های سبک و شیرین است.'
     }
-  };
+  ];
 
-  let activeCategory = 'bright-days';
-  const lastPoemByCategory = {};
+  let lastFortuneId = null;
+  let bookBusy = false;
 
   /* -------------------- BUILD INNER POMEGRANATE SEEDS SVG -------------------- */
   function buildPomegranateSeeds() {
@@ -369,89 +337,89 @@
     }
   }
 
-  /* -------------------- SCREEN 4: HAFEZ BOOK & CURATED FORTUNES -------------------- */
-  function pickRandomFortune(categoryKey) {
-    const cat = HAFEZ_CATEGORIES[categoryKey] || HAFEZ_CATEGORIES['bright-days'];
-    const pool = cat.poems;
-    const lastId = lastPoemByCategory[categoryKey];
-    let candidates = pool.length > 1 ? pool.filter((p) => p.id !== lastId) : pool;
+  /* -------------------- SCREEN 4: RANDOM HAFEZ BOOK -------------------- */
+  function pickRandomFortune() {
+    const candidates = HAFEZ_FORTUNES.length > 1
+      ? HAFEZ_FORTUNES.filter((p) => p.id !== lastFortuneId)
+      : HAFEZ_FORTUNES;
     const chosen = candidates[Math.floor(Math.random() * candidates.length)];
-    lastPoemByCategory[categoryKey] = chosen.id;
-    return { label: cat.label, poem: chosen };
+    lastFortuneId = chosen.id;
+    return chosen;
   }
 
-  function renderFortune(categoryKey, animate = false) {
-    const { label, poem } = pickRandomFortune(categoryKey);
+  function applyFortune(poem) {
+    fortuneRef.textContent = poem.ref;
+    poemBody.innerHTML = '';
 
-    const applyContent = () => {
-      fortuneBadge.textContent = label;
-      fortuneRef.textContent = poem.ref;
-      poemBody.innerHTML = '';
-
-      poem.bayts.forEach((b) => {
-        const div = document.createElement('div');
-        div.className = b.featured ? 'bayt is-featured' : 'bayt';
-        b.lines.forEach((line) => {
-          const p = document.createElement('p');
-          p.textContent = line;
-          div.appendChild(p);
-        });
-        poemBody.appendChild(div);
+    poem.bayts.forEach((b) => {
+      const div = document.createElement('div');
+      div.className = b.featured ? 'bayt is-featured' : 'bayt';
+      b.lines.forEach((line) => {
+        const p = document.createElement('p');
+        p.textContent = line;
+        div.appendChild(p);
       });
-
-      interpretationText.textContent = poem.interpretation;
-    };
-
-    if (animate && !prefersReducedMotion) {
-      fortuneSheet.classList.add('is-refreshing');
-      setTimeout(() => {
-        applyContent();
-        fortuneSheet.classList.remove('is-refreshing');
-      }, 220);
-    } else {
-      applyContent();
-    }
-  }
-
-  function selectCategory(categoryKey) {
-    if (!HAFEZ_CATEGORIES[categoryKey]) return;
-    activeCategory = categoryKey;
-    categoryChips.forEach((chip) => {
-      const selected = chip.dataset.category === categoryKey;
-      chip.classList.toggle('is-selected', selected);
-      chip.setAttribute('aria-pressed', String(selected));
+      poemBody.appendChild(div);
     });
 
-    if (bookOpened) {
-      renderFortune(activeCategory, true);
-      if (audioEnabled) playChimeNote(493.88, 0.055, 1.2);
-    }
+    interpretationText.textContent = poem.interpretation;
   }
 
-  function handleOpenBook() {
-    if (bookOpened) return;
-    bookOpened = true;
-    renderFortune(activeCategory, false);
+  function openBookAndReveal() {
+    const poem = pickRandomFortune();
+    applyFortune(poem);
     hafezBookBtn.classList.add('is-opening');
     bookHint.classList.add('is-hidden');
     if (audioEnabled) playChimeNote(523.25, 0.07, 1.6);
 
     setTimeout(() => {
       hafezBookBtn.hidden = true;
+      fortuneSheet.classList.remove('is-closing');
       fortuneSheet.hidden = false;
       hafezActions.hidden = false;
+      bookBusy = false;
     }, prefersReducedMotion ? 50 : 540);
   }
 
+  function handleOpenBook() {
+    if (bookOpened || bookBusy) return;
+    bookOpened = true;
+    bookBusy = true;
+    openBookAndReveal();
+  }
+
   function handleAnotherFortune() {
-    renderFortune(activeCategory, true);
-    if (audioEnabled) playChimeNote(523.25, 0.06, 1.3);
+    if (bookBusy) return;
+    bookBusy = true;
+
+    if (prefersReducedMotion) {
+      applyFortune(pickRandomFortune());
+      bookBusy = false;
+      return;
+    }
+
+    // Close the current fortune sheet, show closed book briefly, then reopen with a new poem
+    fortuneSheet.classList.add('is-closing');
+    hafezActions.hidden = true;
+
+    setTimeout(() => {
+      fortuneSheet.hidden = true;
+      fortuneSheet.classList.remove('is-closing');
+      hafezBookBtn.hidden = false;
+      hafezBookBtn.classList.remove('is-opening');
+      void hafezBookBtn.offsetWidth;
+
+      setTimeout(() => {
+        openBookAndReveal();
+      }, 360);
+    }, 340);
   }
 
   /* -------------------- REPLAY -------------------- */
   function handleReplay() {
     pomegranateOpened = false;
     bookOpened = false;
+    bookBusy = false;
     currentMessageIndex = 0;
 
     pomegranateBtn.classList.remove('is-open');
@@ -710,9 +678,6 @@
   nextMsgBtn.addEventListener('click', handleNextMessage);
   hafezBookBtn.addEventListener('click', handleOpenBook);
   anotherFortuneBtn.addEventListener('click', handleAnotherFortune);
-  categoryChips.forEach((chip) => {
-    chip.addEventListener('click', () => selectCategory(chip.dataset.category));
-  });
   toFinalBtn.addEventListener('click', () => goToScreen(5));
   replayBtn.addEventListener('click', handleReplay);
   audioToggle.addEventListener('click', toggleAudio);
